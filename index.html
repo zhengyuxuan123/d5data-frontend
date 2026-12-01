@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resume upload interface recreated from the supplied frontend assessment design.">
+  <title>Upload Your Resume</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="resume-page">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <h1 id="page-title">Finish!<br>Upload Your Resume</h1>
+        <p>Upload your resume, the platform will help you parse and optimize, you can also skip this step</p>
+      </div>
+      <div class="illustration-frame" aria-hidden="true">
+        <img class="illustration" src="assets/resume-illustration-original.png" alt="" width="800" height="600">
+      </div>
+    </section>
+    <section class="upload-card" aria-labelledby="upload-title">
+      <h2 id="upload-title">Upload file</h2>
+      <form id="upload-form" novalidate>
+        <label class="drop-zone" id="drop-zone" for="resume-file">
+          <input id="resume-file" name="resume" type="file" accept=".pdf,.doc,.docx" aria-describedby="file-help file-status file-error">
+          <svg class="drop-border" aria-hidden="true"><rect x=".5" y=".5" /></svg>
+          <img class="upload-icon" src="assets/upload-cloud-original.svg" alt="" width="58" height="39">
+          <span id="drop-label">Drag your resume file to this area, or click on the area to select<br class="desktop-break"> the appropriate file to upload</span>
+          <span class="file-help" id="file-help">PDF, DOC or DOCX · Maximum 10 MiB</span>
+        </label>
+        <div class="feedback">
+          <div class="selection" id="selection" hidden><span id="file-status"></span><button type="button" id="remove-file" class="text-button">Remove</button></div>
+        <p id="selection-announcement" class="sr-only" role="status" aria-live="polite"></p>
+        <p class="error" id="file-error" role="alert"></p>
+        <button type="button" id="skip-resume" class="text-button" hidden>Skip resume</button>
+        </div>
+        <div class="actions"><button type="button" class="button secondary" id="last-step">Last step</button><button type="submit" class="button primary">Finish</button></div>
+        <ol class="steps" aria-label="Application progress">
+          <li class="complete"><svg class="step-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 8 2.5 2.5L12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Step 1 completed</span></li>
+          <li class="complete"><svg class="step-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 8 2.5 2.5L12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Step 2 completed</span></li>
+          <li aria-current="step"><span aria-hidden="true">3</span><span class="sr-only">Step 3: Resume</span></li>
+        </ol>
+      </form>
+    </section>
+  </main>
+  <dialog id="result-dialog" aria-labelledby="result-title" aria-describedby="result-message"><h2 id="result-title"></h2><p id="result-message"></p><button class="button primary" id="close-dialog">Back to resume</button></dialog>
+</body>
+</html>

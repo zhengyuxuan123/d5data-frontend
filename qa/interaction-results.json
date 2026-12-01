@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-12-01T09:44:20.300Z",
+  "node": "v24.19.0",
+  "scope": "Actual frontend/app.js state logic executed in Node vm against minimal DOM and file-picker state stubs; no browser, server or network used.",
+  "limitations": [
+    "Does not verify visual fidelity, small-screen layout, CSS hover/active appearance, actual pointer/keyboard opening of a native file picker, or screen-reader output.",
+    "Native picker cancellation/same-file suppression, FileList clearing, event dispatch and modal state are modeled assumptions.",
+    "Focus assertions cover explicit app.js focus calls only; native dialog focus trapping/restoration and Escape dismissal require a browser.",
+    "Literal file-name checks reject innerHTML writes in the stub; they are not a browser penetration test."
+  ],
+  "source_sha256": {
+    "app.js": "50cc30f955cdfa5bda0fe4843f3715cff0ec88c6215507deaf8c1c0e1503f9b6",
+    "index.html": "c8542795ea91fc23e4509dd259653784ce088160d8e4af4c1660572f4c3a8560"
+  },
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "native input remains associated with the clickable upload label and persistent status",
+      "status": "passed"
+    },
+    {
+      "name": "picker accepts a single valid file, displays its name and supplies a live-status message",
+      "status": "passed"
+    },
+    {
+      "name": "canceling a later picker preserves the current selection and Finish result",
+      "status": "passed"
+    },
+    {
+      "name": "an empty change notification does not discard the already selected file",
+      "status": "passed"
+    },
+    {
+      "name": "Remove clears both application/native selection and restores focus to the file input",
+      "status": "passed"
+    },
+    {
+      "name": "the same file can be chosen again after removal",
+      "status": "passed"
+    },
+    {
+      "name": "picker A -> drop B -> picker A clears stale native state and selects A",
+      "status": "passed"
+    },
+    {
+      "name": "Finish without a file prevents form navigation and reports the optional skip",
+      "status": "passed"
+    },
+    {
+      "name": "a valid dropped file is the file presented by Finish",
+      "status": "passed"
+    },
+    {
+      "name": "an invalid selection blocks Finish, clears the previous file and focuses the input",
+      "status": "passed"
+    },
+    {
+      "name": "explicit Skip clears invalid state and a subsequent valid choice works",
+      "status": "passed"
+    },
+    {
+      "name": "choosing a valid file directly after an invalid file clears the error",
+      "status": "passed"
+    },
+    {
+      "name": "Last step and closing its explanation preserve the selected file",
+      "status": "passed"
+    },
+    {
+      "name": "long and HTML-like file names stay complete literal text in status and result",
+      "status": "passed"
+    },
+    {
+      "name": "validation rejects empty file without opening a result dialog",
+      "status": "passed"
+    },
+    {
+      "name": "validation rejects one byte beyond the 10 MiB limit without opening a result dialog",
+      "status": "passed"
+    },
+    {
+      "name": "validation rejects multiple files without opening a result dialog",
+      "status": "passed"
+    },
+    {
+      "name": "validation rejects unsupported extension without opening a result dialog",
+      "status": "passed"
+    },
+    {
+      "name": "exact 10 MiB and each supported extension are accepted",
+      "status": "passed"
+    },
+    {
+      "name": "nested dragenter/dragleave maintains highlighting until the outer boundary is left",
+      "status": "passed"
+    },
+    {
+      "name": "drop resets drag depth; dragover requests copy and cancels its default",
+      "status": "passed"
+    },
+    {
+      "name": "empty/non-file drop preserves the file and clears drag highlighting",
+      "status": "passed"
+    },
+    {
+      "name": "page-level drop/dragover cancel navigation defaults without changing the selection",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "recorded_at_utc": "2026-12-01T09:33:04.794150+00:00",
+  "source": "User-authorized export through Figma official browser UI; no modification to original asset bytes.",
+  "design_reference": "https://www.figma.com/design/D0jjN7Twkq0DGm3ZJvQabz/?node-id=0-1",
+  "svg_validation": {
+    "elements": [
+      "svg",
+      "path"
+    ],
+    "script": false,
+    "event_handlers": false,
+    "external_references": false,
+    "doctype_or_entities": false
+  },
+  "assets": [
+    {
+      "file": "assets/upload-cloud-original.svg",
+      "original_filename": "Vector.svg",
+      "format": "svg",
+      "width": 58,
+      "height": 39,
+      "bytes": 878,
+      "sha256": "d0d1fc0bc6c7901409fc79d22e0224bb74ebc74cfeedecdb8c226366efeffc50",
+      "copy_identical": true
+    },
+    {
+      "file": "qa/figma-reference.jpg",
+      "original_filename": "上传简历.jpg",
+      "format": "jpeg",
+      "width": 7680,
+      "height": 4320,
+      "bytes": 2377968,
+      "sha256": "9d680da2a2ca2de5742e10cb48cc42f2f28d20d42ee7e654a759a76fe99e35c9",
+      "copy_identical": true
+    }
+  ]
+}
